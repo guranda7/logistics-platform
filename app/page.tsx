@@ -5,6 +5,46 @@ export default function Home() {
     const [from, setFrom] = useState("");
     const [to, setTo] = useState("");
     const [message, setMessage] = useState("");
+    const [filter, setFilter] = useState("ყველა");
+    const [vehicleFilter, setVehicleFilter] = useState("ყველა");
+    const drivers = [
+  {
+    id: 1,
+    name: "გიორგი",
+    city: "სტამბოლი",
+    vehicle: "ტენტი",
+    direction: "თბილისი",
+    status: "თავისუფალია",
+  },
+  {
+    id: 2,
+    name: "დავითი",
+    city: "მოსკოვი",
+    vehicle: "რეფრიჟერატორი",
+    direction: "თბილისი",
+    status: "დაკავებულია",
+  },
+  {
+    id: 3,
+    name: "ირაკლი",
+    city: "ანკარა",
+    vehicle: "მეგა ტენტი",
+    direction: "ყაზახეთი",
+    status: "თავისუფალია",
+  },
+];
+
+ const filteredDrivers = drivers.filter((driver) => {
+  const matchesStatus =
+    filter === "ყველა" || driver.status === filter;
+
+  const matchesVehicle =
+    vehicleFilter === "ყველა" || driver.vehicle === vehicleFilter;
+
+  return matchesStatus && matchesVehicle;
+});
+
+
   return (
     <main className="min-h-screen bg-slate-50">
 
@@ -56,7 +96,6 @@ export default function Home() {
           <div className="bg-white text-slate-900 rounded-2xl p-6 max-w-3xl">
 
             
-<div className="bg-white text-slate-900 rounded-2xl p-6 max-w-3xl">
 
   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
 
@@ -109,7 +148,7 @@ export default function Home() {
     </p>
   )}
 
-</div>
+
 
 
           </div>
@@ -138,6 +177,124 @@ export default function Home() {
 
         </div>
       </section>
+
+
+{/* DRIVERS LIST */}
+
+<section className="max-w-7xl mx-auto px-6 py-16">
+
+  <div className="mb-8">
+    <h2 className="text-3xl font-bold text-slate-900">
+      ხელმისაწვდომი მძღოლები
+    </h2>
+
+    <p className="text-slate-500 mt-2">
+      Available Drivers
+    </p>
+  </div>
+
+    
+<div className="flex flex-wrap gap-3 mb-6">
+
+  <button
+    onClick={() => setFilter("ყველა")}
+    className={`px-5 py-2 rounded-lg font-medium ${
+      filter === "ყველა"
+        ? "bg-blue-600 text-white"
+        : "bg-white border text-slate-700"
+    }`}
+  >
+    ყველა
+  </button>
+
+  <button
+    onClick={() => setFilter("თავისუფალია")}
+    className={`px-5 py-2 rounded-lg font-medium ${
+      filter === "თავისუფალია"
+        ? "bg-blue-600 text-white"
+        : "bg-white border text-slate-700"
+    }`}
+  >
+    თავისუფალი
+  </button>
+
+  <button
+    onClick={() => setFilter("დაკავებულია")}
+    className={`px-5 py-2 rounded-lg font-medium ${
+      filter === "დაკავებულია"
+        ? "bg-blue-600 text-white"
+        : "bg-white border text-slate-700"
+    }`}
+  >
+    დაკავებული
+  </button>
+
+</div>
+ 
+
+<div className="mb-6 max-w-sm">
+
+  <label className="block text-sm font-medium text-slate-700 mb-2">
+    მანქანის ტიპი / Vehicle type
+  </label>
+
+  <select
+    value={vehicleFilter}
+    onChange={(e) => setVehicleFilter(e.target.value)}
+    className="w-full border rounded-lg p-3 bg-white text-slate-700 outline-none focus:ring-2 focus:ring-blue-500"
+  >
+    <option value="ყველა">ყველა ტიპი</option>
+    <option value="ტენტი">ტენტი</option>
+    <option value="რეფრიჟერატორი">რეფრიჟერატორი</option>
+    <option value="მეგა ტენტი">მეგა ტენტი</option>
+  </select>
+
+</div>
+
+
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    {filteredDrivers.map((driver) => (
+
+      <div
+        key={driver.id}
+        className="bg-white rounded-xl border p-6 shadow-sm"
+      >
+
+        <h3 className="text-xl font-bold text-slate-900 mb-4">
+          {driver.name}
+        </h3>
+
+        <p className="text-slate-600 mb-2">
+          მდებარეობა: {driver.city}
+        </p>
+
+        <p className="text-slate-600 mb-2">
+          მანქანა: {driver.vehicle}
+        </p>
+
+        <p className="text-slate-600 mb-4">
+          მიმართულება: {driver.direction}
+        </p>
+
+        <span 
+          className={`text-sm font-semibold ${
+          driver.status === "თავისუფალია"
+          ? "text-green-600 bg-green-50"
+          : "text-red-600 bg-red-50"
+        } px-3 py-1 rounded-full`}
+  >
+          {driver.status}
+        </span>
+
+      </div>
+
+    ))}
+
+  </div>
+
+</section>
+
 
       {/* DRIVERS AND LOADS */}
       <section className="max-w-7xl mx-auto px-6 pb-20">
